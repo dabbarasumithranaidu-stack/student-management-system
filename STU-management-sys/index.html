@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Management System</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7fc;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#333;
+}
+
+.form-container{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-right:5px;
+}
+
+#updateBtn{
+    background:#28a745;
+    color:white;
+}
+
+.edit-btn{
+    background:#ffc107;
+}
+
+.delete-btn{
+    background:#dc3545;
+    color:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#343a40;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Student Management System</h1>
+
+<div class="form-container">
+
+<label>Student ID</label> <input type="text" id="studentId">
+
+<label>Student Name</label> <input type="text" id="studentName">
+
+<label>Department</label> <input type="text" id="department">
+
+<label>Email</label> <input type="email" id="email">
+
+<label>Phone Number</label> <input type="text" id="phone">
+
+<button id="updateBtn">Update Student</button>
+
+</div>
+
+<table id="studentTable">
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Department</th>
+<th>Email</th>
+<th>Phone</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>101</td>
+<td>sani</td>
+<td>CSE</td>
+<td>ravi@gmail.com</td>
+<td>9876543210</td>
+<td>
+<button class="edit-btn" onclick="editStudent(this)">Edit</button>
+<button class="delete-btn">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>Sumi</td>
+<td>CSE</td>
+<td>sumi@gmail.com</td>
+<td>9876543211</td>
+<td>
+<button class="edit-btn" onclick="editStudent(this)">Edit</button>
+<button class="delete-btn">Delete</button>
+</td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>Lucky</td>
+<td>ECE</td>
+<td>lucky@gmail.com</td>
+<td>9876543212</td>
+<td>
+<button class="edit-btn" onclick="editStudent(this)">Edit</button>
+<button class="delete-btn">Delete</button>
+</td>
+</tr>
+<tr>
+<td>104</td>
+<td>ashu</td>
+<td>ECE</td>
+<td>ashu@gmail.com</td>
+<td>9876543212</td>
+<td>
+<button class="edit-btn" onclick="editStudent(this)">Edit</button>
+<button class="delete-btn">Delete</button>
+</td>
+</tr>
+</tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let selectedRow = null;
+
+function editStudent(button){
+
+selectedRow = button.parentElement.parentElement;
+
+document.getElementById("studentId").value =
+selectedRow.cells[0].innerText;
+
+document.getElementById("studentName").value =
+selectedRow.cells[1].innerText;
+
+document.getElementById("department").value =
+selectedRow.cells[2].innerText;
+
+document.getElementById("email").value =
+selectedRow.cells[3].innerText;
+
+document.getElementById("phone").value =
+selectedRow.cells[4].innerText;
+}
+
+document.getElementById("updateBtn")
+.addEventListener("click", function(){
+
+if(selectedRow == null){
+alert("Please click Edit first");
+return;
+}
+
+selectedRow.cells[0].innerText =
+document.getElementById("studentId").value;
+
+selectedRow.cells[1].innerText =
+document.getElementById("studentName").value;
+
+selectedRow.cells[2].innerText =
+document.getElementById("department").value;
+
+selectedRow.cells[3].innerText =
+document.getElementById("email").value;
+
+selectedRow.cells[4].innerText =
+document.getElementById("phone").value;
+
+alert("Student Updated Successfully!");
+
+selectedRow = null;
+});
+
+</script>
+
+</body>
+</html>
